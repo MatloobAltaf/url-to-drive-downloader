@@ -42,43 +42,64 @@ const iconChipClass = 'mb-5 flex h-11 w-11 items-center justify-center rounded-x
 const h2Class = 'reveal text-3xl font-bold tracking-tight text-fg sm:text-4xl';
 
 function FormMock() {
-  const fieldClass = 'rounded-xl border border-line-strong bg-subtle px-3.5 py-3 text-sm';
+  const fieldClass = 'rounded-xl border border-line bg-subtle px-3.5 py-3 text-sm';
   const labelClass = 'mb-1.5 block text-xs font-medium text-muted';
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none w-full max-w-md select-none rounded-2xl border border-line bg-card p-6 shadow-sm sm:p-7"
-    >
-      <p className="text-lg font-semibold tracking-tight text-fg">Save a file to Drive</p>
-      <div className="mt-5 space-y-4">
-        <div>
-          <span className={labelClass}>File URL</span>
-          <div className={`${fieldClass} truncate text-fg`}>https://example.com/files/report.pdf</div>
-        </div>
-        <div>
-          <span className={labelClass}>File name (optional)</span>
-          <div className={`${fieldClass} text-muted`}>Use the original name</div>
-        </div>
-        <div className="flex items-center justify-between gap-3 text-sm">
-          <span className="text-muted">
-            Save to: <span className="font-medium text-fg">My Drive</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-xs font-medium text-fg">
-            <FolderOpen className="h-3.5 w-3.5" />
-            Choose folder
-          </span>
-        </div>
-        <div className="flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-fg">
-          <Download className="h-4 w-4" />
-          Download to Drive
-        </div>
-        <div>
-          <div className="h-2 overflow-hidden rounded-full border border-line bg-subtle">
-            <div className="progress-fill h-full w-[30%] rounded-full bg-accent" />
+    <div className="w-full max-w-md">
+      <a
+        href="/app"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open the app"
+        className="block overflow-hidden rounded-2xl border border-line-strong bg-card shadow-sm hover:border-accent"
+      >
+        <div aria-hidden="true" className="relative flex items-center gap-3 border-b border-line bg-subtle px-4 py-2.5">
+          <div className="flex gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
           </div>
-          <p className="mt-2 text-xs text-muted">64 MB of 210 MB</p>
+          <div className="min-w-0 flex-1 truncate rounded-full border border-line bg-card px-3 py-1 text-center text-xs text-muted">
+            url-to-drive.matloob.pk/app
+          </div>
+          <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
+            Preview
+          </span>
         </div>
-      </div>
+        <div aria-hidden="true" className="cursor-pointer select-none p-6 sm:p-7">
+          <p className="text-lg font-semibold tracking-tight text-fg">Save a file to Drive</p>
+          <div className="mt-5 space-y-4">
+            <div>
+              <span className={labelClass}>File URL</span>
+              <div className={`${fieldClass} truncate text-fg`}>https://example.com/files/report.pdf</div>
+            </div>
+            <div>
+              <span className={labelClass}>File name (optional)</span>
+              <div className={`${fieldClass} text-muted`}>Use the original name</div>
+            </div>
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted">
+                Save to: <span className="font-medium text-fg">My Drive</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted">
+                <FolderOpen className="h-3.5 w-3.5" />
+                Choose folder
+              </span>
+            </div>
+            <div className="flex items-center justify-center gap-2 rounded-xl bg-accent/15 px-4 py-3 text-sm font-semibold text-accent">
+              <Download className="h-4 w-4" />
+              Download to Drive
+            </div>
+            <div>
+              <div className="h-2 overflow-hidden rounded-full border border-line bg-subtle">
+                <div className="progress-fill h-full w-[30%] rounded-full bg-accent/50" />
+              </div>
+              <p className="mt-2 text-xs text-muted">64 MB of 210 MB</p>
+            </div>
+          </div>
+        </div>
+      </a>
+      <p className="mt-3 text-center text-sm text-muted">A preview of the app. Use Start Downloading to open it.</p>
     </div>
   );
 }
