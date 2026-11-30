@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch (e) {}
+    </script>
+    <title>Privacy Policy | URL to Drive Downloader</title>
+    <meta name="description" content="How URL to Drive Downloader handles your information, the Google permissions it requests, and how to revoke access." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/privacy.tsx"></script>
+  </body>
+</html>

@@ -1,183 +1,168 @@
-import React from 'react';
-import { Download, Shield, FileText, ArrowRight, FolderOpen, FileType, Settings } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { Download, Shield, FolderOpen, FileType, Settings, Layers, Link2 } from 'lucide-react';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import useRevealFallback from './components/useRevealFallback';
+
+interface Item {
+  icon?: LucideIcon;
+  title: string;
+  text: string;
+}
+
+const features: Required<Item>[] = [
+  { icon: Download, title: 'Direct Download', text: 'Save files from any URL straight to Drive without downloading locally first.' },
+  { icon: FileType, title: 'Smart Detection', text: 'Automatic detection of filenames and content types from URLs.' },
+  { icon: FolderOpen, title: 'Folder Organization', text: 'Choose any Drive folder as your download destination.' },
+  { icon: Settings, title: 'Custom Naming', text: 'Rename files during the download process as needed.' },
+  { icon: Shield, title: 'Secure Transfer', text: 'The app only gets access to files it creates and folders you pick.' },
+  {
+    icon: Layers,
+    title: 'Large File Support',
+    text: 'Large files are transferred in chunks with live progress. Servers without partial-download support are limited to 50 MB.',
+  },
+];
+
+const steps: Required<Item>[] = [
+  { icon: Link2, title: 'Paste URL', text: 'Enter the direct URL of the file you want to download' },
+  { icon: Settings, title: 'Customize', text: 'Optionally rename your file' },
+  { icon: FolderOpen, title: 'Select Folder', text: 'Choose your Drive destination' },
+  { icon: Download, title: 'Download', text: 'Click to save directly to Drive' },
+];
+
+const useCases: Item[] = [
+  { title: 'Research Materials', text: 'Save academic papers and research documents directly to Drive' },
+  { title: 'Document Archive', text: 'Preserve important online documents and resources' },
+  { title: 'Media Collection', text: 'Download media files for projects without local storage' },
+  { title: 'Content Backup', text: 'Back up valuable online content to your Drive' },
+];
+
+const cardClass = 'reveal rounded-2xl border border-line bg-card p-6';
+const iconChipClass = 'mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent';
+const h2Class = 'reveal text-3xl font-bold tracking-tight text-fg sm:text-4xl';
+
+function FormMock() {
+  const fieldClass = 'rounded-xl border border-line-strong bg-subtle px-3.5 py-3 text-sm';
+  const labelClass = 'mb-1.5 block text-xs font-medium text-muted';
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none w-full max-w-md select-none rounded-2xl border border-line bg-card p-6 shadow-sm sm:p-7"
+    >
+      <p className="text-lg font-semibold tracking-tight text-fg">Save a file to Drive</p>
+      <div className="mt-5 space-y-4">
+        <div>
+          <span className={labelClass}>File URL</span>
+          <div className={`${fieldClass} truncate text-fg`}>https://example.com/files/report.pdf</div>
+        </div>
+        <div>
+          <span className={labelClass}>File name (optional)</span>
+          <div className={`${fieldClass} text-muted`}>Use the original name</div>
+        </div>
+        <div className="flex items-center justify-between gap-3 text-sm">
+          <span className="text-muted">
+            Save to: <span className="font-medium text-fg">My Drive</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-xs font-medium text-fg">
+            <FolderOpen className="h-3.5 w-3.5" />
+            Choose folder
+          </span>
+        </div>
+        <div className="flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-fg">
+          <Download className="h-4 w-4" />
+          Download to Drive
+        </div>
+        <div>
+          <div className="h-2 overflow-hidden rounded-full border border-line bg-subtle">
+            <div className="progress-fill h-full w-[30%] rounded-full bg-accent" />
+          </div>
+          <p className="mt-2 text-xs text-muted">64 MB of 210 MB</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function App() {
+  useRevealFallback();
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-      {/* Header */}
-      <header className="bg-white shadow-sm">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <img src="/logo.svg" alt="URL to Drive Downloader" className="w-8 h-8" />
-            <span className="text-xl font-semibold text-gray-900">URL to Drive Downloader</span>
-          </div>
-          <div className="flex space-x-6">
-            <a href="#features" className="text-gray-600 hover:text-gray-900">Features</a>
-            <a href="#how-it-works" className="text-gray-600 hover:text-gray-900">How it Works</a>
-            <a href="#use-cases" className="text-gray-600 hover:text-gray-900">Use Cases</a>
-          </div>
-        </nav>
-      </header>
+    <div className="min-h-screen">
+      <Header home />
 
-      {/* Hero Section */}
-      <main>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl md:text-6xl">
-              Save Web Content Directly to Google Drive
+      <main id="content">
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <div>
+            <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl lg:text-6xl">
+              Save any file to Google Drive from its URL
             </h1>
-            <p className="mt-3 max-w-md mx-auto text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-              Download files from any URL straight to your Google Drive without using your device's storage. Fast, secure, and efficient cloud-based transfers.
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+              Paste a link and the file lands in your Drive without using your device's storage.
             </p>
-            <div className="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
-              <div className="rounded-md shadow">
-                <a href="https://script.google.com/macros/s/AKfycbxPGxnB1payQU06TV72dO2w918Zg_Grs9jc7fY5zfYbkkfAwqV5z_xZucmJz-KzTNFeRw/exec"
-                  target="_blank"
-                  className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:py-4 md:text-lg md:px-10">
-                  <Download className="w-5 h-5 mr-2" />
-                  Start Downloading
-                </a>
-              </div>
+            <div className="mt-9">
+              <a
+                href="/app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-accent px-6 py-3.5 text-base font-semibold text-accent-fg hover:bg-accent-hover"
+              >
+                <Download className="h-5 w-5" aria-hidden="true" />
+                Start Downloading
+              </a>
             </div>
           </div>
-        </div>
+          <div className="flex lg:justify-end">
+            <FormMock />
+          </div>
+        </section>
 
-        {/* Features Section */}
-        <div id="features" className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-extrabold text-gray-900 text-center mb-12">
-              Key Features
-            </h2>
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="p-6 bg-blue-50 rounded-lg">
-                <Download className="w-8 h-8 text-blue-600 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">Direct Download</h3>
-                <p className="text-gray-600">Save files from any URL straight to Drive without downloading locally first.</p>
+        <section id="features" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <h2 className={h2Class}>Key Features</h2>
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map(({ icon: Icon, title, text }) => (
+              <div key={title} className={cardClass}>
+                <div className={iconChipClass}>
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-semibold tracking-tight text-fg">{title}</h3>
+                <p className="mt-2 leading-7 text-muted">{text}</p>
               </div>
-              <div className="p-6 bg-blue-50 rounded-lg">
-                <FileType className="w-8 h-8 text-blue-600 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">Smart Detection</h3>
-                <p className="text-gray-600">Automatic detection of filenames and content types from URLs.</p>
-              </div>
-              <div className="p-6 bg-blue-50 rounded-lg">
-                <FolderOpen className="w-8 h-8 text-blue-600 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">Folder Organization</h3>
-                <p className="text-gray-600">Choose any Drive folder as your download destination.</p>
-              </div>
-              <div className="p-6 bg-blue-50 rounded-lg">
-                <Settings className="w-8 h-8 text-blue-600 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">Custom Naming</h3>
-                <p className="text-gray-600">Rename files during the download process as needed.</p>
-              </div>
-              <div className="p-6 bg-blue-50 rounded-lg">
-                <Shield className="w-8 h-8 text-blue-600 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">Secure Transfer</h3>
-                <p className="text-gray-600">All transfers are encrypted and processed in the cloud.</p>
-              </div>
-              <div className="p-6 bg-blue-50 rounded-lg">
-                <img src="/logo.svg" alt="Multiple Formats" className="w-8 h-8 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">Multiple Formats</h3>
-                <p className="text-gray-600">Support for images, PDFs, videos, documents, and more.</p>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* How it Works Section */}
-        <div id="how-it-works" className="py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-extrabold text-gray-900 text-center mb-12">
-              How it Works
-            </h2>
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-4">
-              <div className="text-center">
-                <div className="flex justify-center mb-4">
-                  <img src="/logo.svg" alt="Paste URL" className="w-12 h-12" />
+        <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <h2 className={h2Class}>How it Works</h2>
+          <ol role="list" className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(({ icon: Icon, title, text }, index) => (
+              <li key={title} className={cardClass}>
+                <div className="mb-5 flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <span className="text-sm font-medium text-muted">Step {index + 1}</span>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">1. Paste URL</h3>
-                <p className="text-gray-600">Enter the direct URL of the file you want to download</p>
-              </div>
-              <div className="text-center">
-                <div className="flex justify-center mb-4">
-                  <Settings className="w-12 h-12 text-blue-600" />
-                </div>
-                <h3 className="text-xl font-semibold mb-2">2. Customize</h3>
-                <p className="text-gray-600">Optionally rename your file</p>
-              </div>
-              <div className="text-center">
-                <div className="flex justify-center mb-4">
-                  <FolderOpen className="w-12 h-12 text-blue-600" />
-                </div>
-                <h3 className="text-xl font-semibold mb-2">3. Select Folder</h3>
-                <p className="text-gray-600">Choose your Drive destination</p>
-              </div>
-              <div className="text-center">
-                <div className="flex justify-center mb-4">
-                  <Download className="w-12 h-12 text-blue-600" />
-                </div>
-                <h3 className="text-xl font-semibold mb-2">4. Download</h3>
-                <p className="text-gray-600">Click to save directly to Drive</p>
-              </div>
-            </div>
-          </div>
-        </div>
+                <h3 className="text-lg font-semibold tracking-tight text-fg">{title}</h3>
+                <p className="mt-2 leading-7 text-muted">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-        {/* Use Cases Section */}
-        <div id="use-cases" className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-extrabold text-gray-900 text-center mb-12">
-              Perfect For
-            </h2>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="p-6 border border-gray-200 rounded-lg">
-                <h3 className="text-lg font-semibold mb-2">Research Materials</h3>
-                <p className="text-gray-600">Save academic papers and research documents directly to Drive</p>
+        <section id="use-cases" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <h2 className={h2Class}>Perfect For</h2>
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {useCases.map(({ title, text }) => (
+              <div key={title} className={cardClass}>
+                <h3 className="text-lg font-semibold tracking-tight text-fg">{title}</h3>
+                <p className="mt-2 leading-7 text-muted">{text}</p>
               </div>
-              <div className="p-6 border border-gray-200 rounded-lg">
-                <h3 className="text-lg font-semibold mb-2">Document Archive</h3>
-                <p className="text-gray-600">Preserve important online documents and resources</p>
-              </div>
-              <div className="p-6 border border-gray-200 rounded-lg">
-                <h3 className="text-lg font-semibold mb-2">Media Collection</h3>
-                <p className="text-gray-600">Download media files for projects without local storage</p>
-              </div>
-              <div className="p-6 border border-gray-200 rounded-lg">
-                <h3 className="text-lg font-semibold mb-2">Content Backup</h3>
-                <p className="text-gray-600">Back up valuable online content to your Drive</p>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </section>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-gray-50">
-        <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-center space-x-6">
-            <a
-              href="https://drive.google.com/file/d/1t9zaDA9Bw-WgJ6li_7CUqMkEV3ox8HVh/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 hover:text-gray-900 flex items-center"
-            >
-              <FileText className="w-5 h-5 mr-2" />
-              Privacy Policy
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1q1MqASrhu4Ayf3rjCwiN-j6dXcVrf91I/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 hover:text-gray-900 flex items-center"
-            >
-              <FileText className="w-5 h-5 mr-2" />
-              Terms of Service
-            </a>
-          </div>
-          <div className="mt-8 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} URL to Drive Downloader. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
