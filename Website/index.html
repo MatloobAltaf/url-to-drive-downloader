@@ -4,7 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch (e) {}
+    </script>
     <title>URL to Drive Downloader</title>
+    <meta name="description" content="Save files from any URL straight into your Google Drive without using your device storage. A web app that runs under your own Google account." />
   </head>
   <body>
     <div id="root"></div>

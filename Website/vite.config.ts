@@ -7,4 +7,13 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        privacy: 'privacy/index.html',
+        terms: 'terms/index.html',
+      },
+    },
+  },
 });
