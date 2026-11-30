@@ -1,0 +1,9 @@
+[build]
+  base = "Website"
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/app"
+  to = "https://script.google.com/macros/s/AKfycbxPGxnB1payQU06TV72dO2w918Zg_Grs9jc7fY5zfYbkkfAwqV5z_xZucmJz-KzTNFeRw/exec"
+  status = 302
