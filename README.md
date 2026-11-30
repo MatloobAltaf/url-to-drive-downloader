@@ -1,12 +1,15 @@
 # URL to Drive Downloader
 
-A Google Workspace app that downloads content from URLs directly to Google Drive.
+A web app that downloads content from URLs directly to Google Drive.
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/6a33ea26-9c34-4234-909c-c645f520fa9f/deploy-status)](https://app.netlify.com/sites/url-to-drive-downloader/deploys)
 
 ## App Link
 
-Visit the app: [URL to Drive Downloader](https://url-to-drive-downloader.netlify.app/)
+Visit the app: [URL to Drive Downloader](https://url-to-drive.matloob.pk/)
+
+- [Privacy Policy](https://url-to-drive.matloob.pk/privacy)
+- [Terms of Service](https://url-to-drive.matloob.pk/terms)
 
 ## Features
 
@@ -14,16 +17,15 @@ Visit the app: [URL to Drive Downloader](https://url-to-drive-downloader.netlify
 - Support for various file types (images, PDFs, videos, documents, etc.)
 - Custom file naming
 - Choose destination folder in your Drive
-- Simple user interface through a sidebar in Google Drive
+- Standalone web app, no install needed
 
 ## How It Works
 
-1. The app adds a menu item to your Google Drive UI
-2. When you select "Download from URL" from the menu, a sidebar opens
-3. Enter the URL of the content you want to download
-4. Optionally, specify a custom filename and destination folder
-5. Click the "Download to Drive" button
-6. The content is fetched and saved to your Drive
+1. Open the web app and sign in with your Google account
+2. Enter the URL of the content you want to download
+3. Optionally, specify a custom filename and pick a destination folder
+4. Click the "Download to Drive" button
+5. The content is fetched and saved to your Drive
 
 ## Supported File Types
 
@@ -42,34 +44,27 @@ The app supports downloading any file type that can be accessed via a public URL
 
 1. Go to [Google Apps Script](https://script.google.com/) and create a new project
 2. Delete any existing code in the editor
-3. Create the following files in your project:
-   - `Code.js` - Copy the content from the file in this repository
-   - `appsscript.json` - Copy the content from the file in this repository
-   - `Sidebar.html` - Copy the content from the file in this repository
+3. Copy the files from the `AppsScript` folder in this repository into the project
 4. Save the project (give it a name like "URL to Drive Downloader")
 5. Click Deploy > New deployment
 6. Select "Web app" as the deployment type
 7. Set the following options:
    - Execute as: "User accessing the web app"
-   - Who has access: "Anyone within [your domain]" or "Anyone"
+   - Who has access: "Anyone with Google account"
 8. Click Deploy
 9. Authorize the app when prompted
 
-### Using the App
+The folder picker needs two Script Properties (Project Settings > Script properties):
 
-1. Go to your Google Drive
-2. You should see a new menu item "URL to Drive" in the menu bar
-3. Click on "URL to Drive" > "Download from URL"
-4. A sidebar will open where you can enter URLs to download
+- `PICKER_API_KEY`: a Google API key with the Picker API enabled
+- `PICKER_APP_ID`: the number of the Google Cloud project linked to the script (the Cloud project number)
 
 ## Permissions
 
-This app requires the following permissions:
+This app requests exactly two permissions:
 
-- `https://www.googleapis.com/auth/drive` - To create and manage files in your Google Drive
-- `https://www.googleapis.com/auth/drive.file` - To access files created by the app
-- `https://www.googleapis.com/auth/script.container.ui` - To display the sidebar UI
-- `https://www.googleapis.com/auth/userinfo.email` - To access your email address for authentication
+- `https://www.googleapis.com/auth/drive.file`: create files, and use folders you pick
+- `https://www.googleapis.com/auth/script.external_request`: fetch the URL you supply
 
 ## Limitations
 
